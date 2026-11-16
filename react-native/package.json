@@ -1,0 +1,10 @@
+{
+  "name": "fieldco-sync-react-native",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FieldCo Jobs - offline sync engine (React Native stack). The engine is plain JavaScript with no dependencies so it runs under node.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify": "python3 ../_shared/verify/verify.py --engine \"node src/host.js\" --cwd ."
+  }
+}

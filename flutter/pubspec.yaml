@@ -1,0 +1,11 @@
+# AUTHORED, NOT RUN: no Dart/Flutter SDK was available where this starter was written.
+# The sync engine is a pure Dart package (no Flutter, no pub dependencies) so the harness can run it
+# with `dart run bin/host.dart`. The Flutter app that wires it to the platform lives in flutter_app/.
+name: fieldco_sync
+description: FieldCo Jobs offline sync engine (Flutter stack).
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dev_dependencies:
+  test: ^1.24.0
