@@ -1,0 +1,3 @@
+**REQUEST CHANGES.** The amended AC2.3 scenario covers successor preservation across relaunch and owner isolation. The remaining blocker is the 401 recovery test. It injects a deadline wake even if the engine never rearms the retry after login, and it can also pass if the old retry stays armed during the auth pause.
+
+The [r4 review](/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/development/reviews/codex-regression-phase3-amend-review.md) records both false-green paths and the required test changes. The starter rerun matched the recorded totals of 5 passed and 21 failed. No production code or tests were edited.

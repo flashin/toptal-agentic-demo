@@ -1,0 +1,9 @@
+**REQUEST CHANGES.** The [blind Phase 4 audit](/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/development/reviews/codex-phase4-audit-r1.md) found three ship-blocking defects:
+
+- One job’s `Retry-After` can delay recovery of an unrelated in-flight job after process death.
+- A late `401` after logout can overwrite the persisted pause for a newer rejected credential.
+- The rolling send limit can permanently reject a valid completion after 60 successful sends.
+
+The report also documents unnecessary reconnect wakes and a job-ID edge case that can crash dispatch.
+
+`npm test` passed **26/26** and `npm run verify` passed **3/3** on the current working tree. Only the audit report was written.

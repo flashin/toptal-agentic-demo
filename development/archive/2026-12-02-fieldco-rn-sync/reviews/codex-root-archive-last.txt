@@ -1,0 +1,48 @@
+Keep `AGENTS.md` at the root and archive `WORKFLOW.md` inside the existing this task folder directory. That removes the task-only plan from the root while preserving paths to evidence already cited by the hand-ins.
+
+I treated “do not modify anything” as applying to new files as well. The findings are below, and I did not create `development/reviews/root-archive-analysis-codex.md`.
+
+### Inventory
+
+| Path | Classification | Recommended disposition |
+|---|---|---|
+| `NOTES.md`, `AI_WORKFLOW.md` | Required assessment hand-ins. `AI_WORKFLOW.md` was tracked in `HEAD` and has local edits. `NOTES.md` exists and is currently untracked. | Keep both at root and include their completed versions in the Lead-approved submission. |
+| `WORKFLOW.md` | FieldCo execution plan with phase status, Lead gates, RN commands, and evidence pointers. | Move to `development/WORKFLOW.md` once the Lead approves archiving the plan. |
+| `development/README.md`, `acceptance-criteria.md`, `findings.md`, `design.md`, `analysis/`, `baseline/`, `reviews/` | FieldCo working records. These cover requirements, independent analyses, design, starter and post-fix outputs, regression reviews, and audit rounds. | Treat this task folder as the archive in place. Keep its index and evidence together. |
+| `AGENTS.md` | Reusable process guidance mixed with FieldCo-specific instructions. | Keep it at root. Lightly generalize it when preparing the workflow for future work. |
+| `react-native/test/regression.test.js` | Assessment-created regression suite and part of the graded work. It is currently untracked. | Keep it in the RN test tree and include it in the Lead-approved submission. |
+
+`AGENTS.md` is worth retaining for the Lead approval gates, role boundaries, independent review, evidence standards, and fail-on-starter regression practice. The RN scope, protected harness paths, FieldCo defect references, and hand-in rules belong to the assessment-specific plan or source documents. The five-phase structure in `WORKFLOW.md` and the index structure in `development/README.md` are also reusable when a future project needs them. I would keep the historical copies with this assessment.
+
+### Target layout
+
+```text
+/
+├── AGENTS.md
+├── AI_WORKFLOW.md
+├── NOTES.md
+├── README.md
+├── TASK_BRIEF.md
+├── _shared/
+├── android-kotlin/
+├── flutter/
+├── ios-swift/
+├── react-native/
+└── development/
+    ├── README.md
+    ├── WORKFLOW.md
+    ├── acceptance-criteria.md
+    ├── findings.md
+    ├── design.md
+    ├── analysis/
+    ├── baseline/
+    └── reviews/
+```
+
+### Relocation risks
+
+- **Cursor rules.** I found no `.cursor/`, `.cursorrules`, or `.mdc` files in this checkout. Cursor configuration outside the repo was outside this review. Keeping `AGENTS.md` at root preserves that path for any external rules that point to it.
+- **Relative references.** When moving the plan, update its path in root `AGENTS.md` and change `../WORKFLOW.md` to `./WORKFLOW.md` in `development/README.md`. `../AGENTS.md` still resolves. Check the moved plan’s references to the root hand-ins, requirements, and evidence, and make their path context explicit.
+- **Submission and evidence.** Reviewers should find both hand-ins directly at root. Both already cite files under `baseline/`, and archiving in place preserves those references. Git status shows `NOTES.md`, the regression suite, and this task folder as untracked. A fresh clone will contain only committed files, so confirm the intended evidence and required deliverables are included in the Lead-approved commit before final validation.
+
+**Summary:** Keep the root hand-ins and `AGENTS.md`, move only `WORKFLOW.md` into this task folder, and keep the evidence tree in place. Update the two plan references when the move is approved. No files were moved, edited, or created.

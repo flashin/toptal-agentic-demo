@@ -1,0 +1,6 @@
+**REQUEST CHANGES.** The [round 2 audit report](/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/development/reviews/codex-phase4-audit-r2.md) records two reproduced ship blockers:
+
+- A saved pause for an older credential can suppress the current credential’s 401, causing immediate retries without surfacing the authentication failure.
+- At the exact rolling attempt-budget deadline, the engine can cancel its only wake and leave the queued operation stranded until another event arrives.
+
+In the current working tree, `npm test` passed **30/30** and `npm run verify` passed **3/3**. Only the audit report was edited.

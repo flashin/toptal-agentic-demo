@@ -1,0 +1,5 @@
+**REQUEST CHANGES.** Both round-two fixes passed direct replay. One ship-blocking auth defect remains. After an A → B → A login sequence, a delayed 401 for B can overwrite A’s saved pause after logout. I reproduced a fresh launch sending two requests with the already-rejected token A.
+
+The [round-three audit](/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/development/reviews/codex-phase4-audit-r3.md) includes the reproduction and a targeted fix. Only the audit report was written.
+
+`npm test` passed **31/31** and `npm run verify` passed **3/3** in the current React Native working tree. Fresh-clone and physical-device validation remain unverified.

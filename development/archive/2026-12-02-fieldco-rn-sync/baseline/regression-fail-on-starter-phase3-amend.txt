@@ -1,0 +1,438 @@
+
+> fieldco-sync-react-native@1.0.0 test
+> node --test test/*.test.js
+
+✔ online: an enqueued operation is sent (0.882291ms)
+✔ offline: nothing is sent (0.094541ms)
+✔ a 200 clears the operation (no further requests) (0.156ms)
+✔ requests carry a bearer token and an Idempotency-Key (0.153583ms)
+✖ regression: lost ack retry reuses the same Idempotency-Key (F1) (1.469ms)
+✖ regression: idempotency key survives kill after send (F1×F2) (0.168041ms)
+✖ regression: two logical ops keep distinct stable keys (F1) (0.161833ms)
+✖ regression: same job sends only FIFO head on reconnect (F3) (0.153833ms)
+✖ regression: after start succeeds only the next op is sent (F3) (0.175541ms)
+✔ regression: other job sends while J1 start is still in flight (F3) (0.823ms)
+✖ regression: other job sends while J1 waits on Retry-After (F3/U2) (4.13875ms)
+✖ regression: idle offline does not schedule a sync wake (F4) (0.113417ms)
+✖ regression: offline with queued work does not send; schedule must be network-constrained (F4) (0.211333ms)
+✖ regression: Retry-After 60s delays resend (F5) (0.752584ms)
+✖ regression: Retry-After longer than 30 minutes is still respected (U2) (0.152083ms)
+✖ regression: enqueue persists and relaunch can send pending op (F2) (0.713875ms)
+✖ regression: alice ops are not sent with bob token (F6) (0.164667ms)
+✖ regression: unowned enqueue is not sent after a later login (U5) (0.098667ms)
+✖ regression: 403 on start surfaces, does not retry head, preserves later ops, allows J2 (U3) (0.16225ms)
+✖ regression: 409 already_started surfaces, blocks job, preserves successors, allows J2 (U4) (0.472208ms)
+✖ regression: permanent failure of add_part head blocks job and preserves complete (AC2.3) (0.236417ms)
+✖ regression: 401 pauses all owner jobs, surfaces auth, preserves keys, no retries (AC6) (0.164875ms)
+✖ regression: new token keeps permanent job block; Retry-After deadline survives (AC6/U2) (0.199125ms)
+✖ regression: owner A auth-paused does not stop owner B sync (AC6) (0.441209ms)
+✖ regression: delayed 401 for old token must not pause a newer login (AC6) (0.304375ms)
+✖ regression: auth pause with same token survives relaunch (AC6×AC4) (0.489334ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 5
+ℹ fail 21
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.513625
+
+✖ failing tests:
+
+test at test/regression.test.js:124:1
+✖ regression: lost ack retry reuses the same Idempotency-Key (F1) (1.469ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '5420fe15-998d-4c1d-924b-663762f42297'
+  - '088c37e8-10bc-4978-808e-c04cdfde8280'
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:133:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.start (node:internal/test_runner/test:959:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:332:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '5420fe15-998d-4c1d-924b-663762f42297',
+    expected: '088c37e8-10bc-4978-808e-c04cdfde8280',
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:136:1
+✖ regression: idempotency key survives kill after send (F1×F2) (0.168041ms)
+  AssertionError [ERR_ASSERTION]: must persist before/with first send so key survives kill
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:144:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:157:1
+✖ regression: two logical ops keep distinct stable keys (F1) (0.161833ms)
+  AssertionError [ERR_ASSERTION]: successor should send on start success (same turn as FIFO test)
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:169:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:182:1
+✖ regression: same job sends only FIFO head on reconnect (F3) (0.153833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 1
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:189:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 1,
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:193:1
+✖ regression: after start succeeds only the next op is sent (F3) (0.175541ms)
+  AssertionError [ERR_ASSERTION]: only add_part may go; complete must wait
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:204:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:218:1
+✖ regression: other job sends while J1 waits on Retry-After (F3/U2) (4.13875ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!httpEffects(afterFail).some((h) => h.path.includes('/J1/')))
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:226:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:233:1
+✖ regression: idle offline does not schedule a sync wake (F4) (0.113417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:235:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:238:1
+✖ regression: offline with queued work does not send; schedule must be network-constrained (F4) (0.211333ms)
+  AssertionError [ERR_ASSERTION]: any schedule while offline must require connectivity
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:245:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:249:1
+✖ regression: Retry-After 60s delays resend (F5) (0.752584ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!httpEffects(fx).some((h) => h.path.includes('/J1/')))
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:257:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:264:1
+✖ regression: Retry-After longer than 30 minutes is still respected (U2) (0.152083ms)
+  AssertionError [ERR_ASSERTION]: must not resend on 503 turn
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:274:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:285:1
+✖ regression: enqueue persists and relaunch can send pending op (F2) (0.713875ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(persistEffects(fx).length > 0)
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:291:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:302:1
+✖ regression: alice ops are not sent with bob token (F6) (0.164667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:309:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:315:1
+✖ regression: unowned enqueue is not sent after a later login (U5) (0.098667ms)
+  AssertionError [ERR_ASSERTION]: owner null must not auto-claim on login
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:321:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:331:1
+✖ regression: 403 on start surfaces, does not retry head, preserves later ops, allows J2 (U3) (0.16225ms)
+  AssertionError [ERR_ASSERTION]: surface must identify J1 start
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:345:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:356:1
+✖ regression: 409 already_started surfaces, blocks job, preserves successors, allows J2 (U4) (0.472208ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(surfaceEffects(fx).some((s) => s.jobId === 'J1' && s.kind === 'start'))
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:373:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:385:1
+✖ regression: permanent failure of add_part head blocks job and preserves complete (AC2.3) (0.236417ms)
+  AssertionError [ERR_ASSERTION]: complete must not send while add_part is the unresolved head
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:411:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:477:1
+✖ regression: 401 pauses all owner jobs, surfaces auth, preserves keys, no retries (AC6) (0.164875ms)
+  AssertionError [ERR_ASSERTION]: must surface an authentication problem
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:501:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:548:1
+✖ regression: new token keeps permanent job block; Retry-After deadline survives (AC6/U2) (0.199125ms)
+  AssertionError [ERR_ASSERTION]: must not resend on 503 turn
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:579:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:638:1
+✖ regression: owner A auth-paused does not stop owner B sync (AC6) (0.441209ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(surfaceEffects(on401).some(isAuthSurface))
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:657:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/regression.test.js:693:1
+✖ regression: delayed 401 for old token must not pause a newer login (AC6) (0.304375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'd2c2fce0-2e70-4103-9ad9-1eb20bc786ab'
+  - 'b141af22-7237-40d9-ae15-a3e029fabfeb'
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:724:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'd2c2fce0-2e70-4103-9ad9-1eb20bc786ab',
+    expected: 'b141af22-7237-40d9-ae15-a3e029fabfeb',
+    operator: 'strictEqual'
+  }
+
+test at test/regression.test.js:743:1
+✖ regression: auth pause with same token survives relaunch (AC6×AC4) (0.489334ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(surfaceEffects(on401).some(isAuthSurface))
+  
+      at TestContext.<anonymous> (/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native/test/regression.test.js:762:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }

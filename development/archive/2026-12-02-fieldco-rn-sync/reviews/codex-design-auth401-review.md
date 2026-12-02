@@ -1,0 +1,11 @@
+# Codex design review — 401 handling
+
+**Verdict — REQUEST CHANGES.** The Lead’s owner-level policy is appropriately simple. The design needs to identify which credential received the 401. As written, a response from an old request can pause a replacement session.
+
+The API defines 401 as an invalid session. One owner-level dispatch gate can preserve pending operations and their idempotency keys, suppress that owner’s retry wakes, and leave other owners eligible. Keep that gate independent of `blockedJobs`. Under confirmed AC2.3, a permanent failure of any head blocks that owner’s job and preserves its successors, including after re-login.
+
+1. **Tie the pause to the credential used for the send.** With `reqId → op` and an owner-only boolean, Alice can send with token A, log in with token B, then be paused when A’s delayed 401 arrives. Capture the credential identity with the in-flight request and keep one durable rejected-credential marker per paused owner. A delayed 401 can release its request and preserve the queued op, but must neither pause Alice’s current token B nor surface it as invalid. If Bob is active when Alice’s 401 arrives, record the rejection for Alice and keep Bob eligible. Use a non-secret token fingerprint if comparing across relaunch, so the outbox does not store bearer tokens. Spell out that relaunch with a rejected credential keeps the pause and that same-owner login with a different token releases it. The shared `sync` wake can be replanned from eligible work or canceled when none needs it.
+
+2. **Extend the existing regression scenarios to cover credential ordering.** Deliver an old 401 after the same owner has logged in with a replacement token and verify that the replacement can send with the original idempotency key. For a current-token 401, verify the pause survives relaunch with that token, a same-token login does not restart retries, and a different-token login resumes eligible work while preserving AC2.3 job blocks. Keep the cross-owner scenario, including a late Alice result while Bob is active.
+
+Reviewed against [the implementation design](../design.md), [the engine contract](../../../_shared/CONTRACT.md), and [the job-events API](../../../_shared/docs/api-contract.md). This is a design review. No runtime tests were run.

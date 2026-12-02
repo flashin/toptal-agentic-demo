@@ -1,0 +1,16 @@
+
+> fieldco-sync-react-native@1.0.0 test
+> node --test test/*.test.js
+
+✔ online: an enqueued operation is sent (0.831375ms)
+✔ offline: nothing is sent (0.089459ms)
+✔ a 200 clears the operation (no further requests) (0.158ms)
+✔ requests carry a bearer token and an Idempotency-Key (0.445709ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.398459

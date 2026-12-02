@@ -1,0 +1,21 @@
+# Codex Phase 4 audit (r2)
+
+## Verdict: REQUEST CHANGES
+
+## Findings (confirmed defect / potential risk / assumption)
+
+1. **Confirmed defect (ship-blocking). A previously saved auth pause can cause repeated sends under the current rejected credential.** On `launch`, the engine restores the owner's pause from storage. If Alice had a saved pause for token A and relaunches online with token B, eligible work correctly sends using B. When that request returns 401, the branch for an existing pause with a different fingerprint keeps A's pause. The engine then immediately resends with B and emits no auth surface. A second replay exposed the same ordering problem while signed out. Send J1 under A, log in with B, send J2 under B, log out, then deliver A's 401 followed by B's 401. The stored pause remains A's, and a fresh launch with B sends both pending operations. Round 1's new regression covers the opposite result order, with B's rejection already stored. Both reproduced cases violate AC6 and AC4. [Launch and restore](../../../react-native/src/engine/engine.js#L63) · [401 handling](../../../react-native/src/engine/engine.js#L209) · [Round 1 regression](../../../react-native/test/regression.test.js#L848)
+
+2. **Confirmed defect (ship-blocking). The exact attempt-budget wake can leave valid work queued indefinitely.** The timestamp filter retains the oldest send when its age is exactly two hours, while the defer deadline is set to exactly that timestamp plus two hours. At the deadline the budget still appears full, so the engine persists the same deadline. The scheduler sees zero wait for the pending head and cancels the only wake. In a direct replay, 60 acknowledged sends starting at 100 ms deferred a completion to 7,200,100 ms. A fresh background engine launched at that deadline, then received `wake` at the same time. Both events emitted only `persist` and `cancel`. The completion sent when an external event arrived one millisecond later. On a continuously connected phone with no further events, the head and its successors can stay queued indefinitely. The new regression wakes five milliseconds past the boundary. This violates AC3 and AC4. [Timestamp pruning and budget defer](../../../react-native/src/engine/engine.js#L137) · [Wake selection](../../../react-native/src/engine/scheduler.js#L49) · [Budget regression](../../../react-native/test/regression.test.js#L885)
+
+## Required changes (if REQUEST CHANGES)
+
+- Make the active credential's 401 surface and persist its pause even when storage contains a different credential's pause. When the owner is signed out or another owner is active, use credential freshness to keep old responses from winning in either arrival order. Regress the launch-with-B case and both result orders across logout and relaunch. Check that the rejected credential produces no new sends and that an eligible operation resumes under fresh credentials with its original key.
+- Align timestamp expiry and the scheduled budget deadline so the first scheduled wake can release the head at the exact deadline. Add a regression that uses the emitted deadline, a fresh engine with saved state, and no unrelated event to trigger the send. Check that the deferred head keeps its key and that other jobs remain eligible.
+
+## Notes
+
+- `npm test` passed 30/30 and `npm run verify` passed 3/3 in the current React Native working tree. Verify observed one commit per operation in the lost-ack scenario, zero out-of-order rejections, and zero offline sends or background wakes in the offline shift. Fresh-clone submission checks and physical-device behavior were outside this round.
+- Round 1's in-flight recovery fix now schedules the earlier of recovery and a delayed head's deadline when both are present. The regression checks that an hour-long Retry-After on J1 leaves a wake within 30 seconds for J2 and that J2 can replay with its original key after process death. The unowned reconnect regression passes. An independent replay confirmed that an owned, deferred head keeps its Retry-After schedule through an offline transition and its deadline across relaunch.
+- The round 1 prototype-key issue is resolved in the exercised path. A direct replay with `__proto__` as both owner and job ID sent successfully before and after restoring storage, with the same idempotency key.
+- Only this audit report was edited.

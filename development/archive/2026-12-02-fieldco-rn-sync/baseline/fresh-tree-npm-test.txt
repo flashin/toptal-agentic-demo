@@ -1,0 +1,47 @@
+
+> fieldco-sync-react-native@1.0.0 test
+> node --test test/*.test.js
+
+✔ online: an enqueued operation is sent (1.3805ms)
+✔ offline: nothing is sent (0.117666ms)
+✔ a 200 clears the operation (no further requests) (0.224709ms)
+✔ requests carry a bearer token and an Idempotency-Key (0.154916ms)
+✔ regression: lost ack retry reuses the same Idempotency-Key (F1) (2.261209ms)
+✔ regression: idempotency key survives kill after send (F1×F2) (0.287667ms)
+✔ regression: two logical ops keep distinct stable keys (F1) (0.309542ms)
+✔ regression: same job sends only FIFO head on reconnect (F3) (0.116459ms)
+✔ regression: after start succeeds only the next op is sent (F3) (0.193917ms)
+✔ regression: other job sends while J1 start is still in flight (F3) (0.117917ms)
+✔ regression: other job sends while J1 waits on Retry-After (F3/U2) (0.134333ms)
+✔ regression: idle offline does not schedule a sync wake (F4) (0.061ms)
+✔ regression: offline with queued work does not send; schedule must be network-constrained (F4) (0.13075ms)
+✔ regression: Retry-After 60s delays resend (F5) (0.171584ms)
+✔ regression: Retry-After longer than 30 minutes is still respected (U2) (0.153083ms)
+✔ regression: client backoff without Retry-After waits and stays within 30 minutes (AC3.3) (0.121458ms)
+✔ regression: Retry-After deadline survives process death (AC3.3×AC4) (0.148583ms)
+✔ regression: enqueue persists and relaunch can send pending op (F2) (0.092416ms)
+✔ regression: alice ops are not sent with bob token (F6) (0.071375ms)
+✔ regression: unowned enqueue is not sent after a later login (U5) (0.116375ms)
+✔ regression: 403 on start surfaces, does not retry head, preserves later ops, allows J2 (U3) (0.23075ms)
+✔ regression: 409 already_started surfaces, blocks job, preserves successors, allows J2 (U4) (0.15475ms)
+✔ regression: permanent failure of complete head blocks that owner job (AC2.3) (0.148ms)
+✔ regression: permanent failure of add_part head blocks job and preserves complete (AC2.3) (0.358834ms)
+✔ regression: 401 pauses all owner jobs, surfaces auth, preserves keys, no retries (AC6) (0.321959ms)
+✔ regression: new token keeps permanent job block; Retry-After deadline survives (AC6/U2) (0.389667ms)
+✔ regression: owner A auth-paused does not stop owner B sync (AC6) (0.222625ms)
+✔ regression: delayed 401 for old token must not pause a newer login (AC6) (0.160125ms)
+✔ regression: auth pause with same token survives relaunch (AC6×AC4) (0.200458ms)
+✔ regression: long Retry-After on J1 must not delay in-flight J2 recovery after kill (0.127792ms)
+✔ regression: late 401 for old token must not clear newer rejected-token pause (0.1765ms)
+✔ regression: 401 for current token surfaces even if older pause fingerprint exists (0.159708ms)
+✔ regression: attempt budget defers head instead of permanent failure (1.596458ms)
+✔ regression: unowned offline work does not schedule a reconnect wake (0.071416ms)
+✔ regression: A->B->A then late B 401 must keep A pause across relaunch (0.165708ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.313375

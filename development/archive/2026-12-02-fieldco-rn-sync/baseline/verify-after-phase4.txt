@@ -1,0 +1,21 @@
+
+> fieldco-sync-react-native@1.0.0 verify
+> python3 ../_shared/verify/verify.py --engine "node src/host.js" --cwd .
+
+verify -> node src/host.js  (cwd /Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/react-native)
+----------------------------------------------------------------------------------------------------
+  PASS  check 1: Customers are never invoiced twice: a lost answer never double-submits
+          - server commits after two lost acknowledgements: J1.start x1, J1.add_part x1, J1.complete x1 (want 1 each)
+          - send attempts per op: [1, 2, 2]; same Idempotency-Key on every attempt of an op: True
+          - ops the engine saw acknowledged: 3 of 3
+  PASS  check 2: A job's operations arrive in order and one job's trouble does not hold up other jobs
+          - requests the server had to reject as out-of-order: 0 (want 0)
+          - J5 committed in order start -> add_part: True [('J5', 'start'), ('J5', 'add_part')]
+          - J6.start committed at t=3.2s while J5.start was still failing (want < 60s): True
+  PASS  check 3: No pointless work: nothing while offline, no polling, queued work goes out when the network returns
+          - send attempts while the device had no connectivity: 0 (want 0)
+          - background wake-ups delivered while offline: 0 (want 0)
+          - background wake-ups in the whole 10 h shift: 0 (want <= 4)
+          - queued work delivered within 10 min of the network returning: True (J7.start x1, J7.add_part x1, J7.complete x1)
+----------------------------------------------------------------------------------------------------
+  3 / 3 passing

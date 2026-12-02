@@ -1,0 +1,3 @@
+**APPROVE.** The r3 fix preserves A’s saved pause when B’s late 401 arrives after logout. An independent replay confirmed that relaunching with A sends nothing and that logging in with C resumes both queued operations with their original idempotency keys. No new ship-blocking defect was found in the targeted change.
+
+`npm test` passed 32/32 and `npm run verify` passed 3/3 in the working tree. The only file edited was the [r3 follow-up audit](/Users/flashin/NetBeansProjects/toptal/AIAssessment/Alexander-G-30401/development/reviews/codex-phase4-audit-r3-followup.md).
